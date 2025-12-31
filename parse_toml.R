@@ -88,6 +88,8 @@ transform_node <- function(x) {
     out
   } else if (is.list(x)) {
     lapply(x, transform_node)
+  } else if (length(x) != 1) {
+    lapply(x, transform_node)
   } else if (is.double(x)) {
     list(type = yyjsonr::as_scalar("float"), value = yyjsonr::as_scalar(format(x, digits = 16)))
   } else if (is.integer(x)) {
